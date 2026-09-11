@@ -71,11 +71,22 @@ export class Hourglass {
     this.draw();
   }
 
+  // Natychmiastowe ustawienie stanu (bez animacji), np. przy starcie poziomu.
+  reset(progress = 0) {
+    this.flipTween?.remove();
+    this.colorTween?.remove();
+    this.flipTween = null;
+    this.colorTween = null;
+    this.root.rotation = 0;
+    this.topColor = this.colors.sand;
+    this.setProgress(progress);
+  }
+
   // Płynna zmiana koloru piasku na górze (ostatnia porcja na poziomie trudnym).
   fadeTopColor(color, durationMs) {
     const from = Phaser.Display.Color.ValueToColor(this.topColor);
     const to = Phaser.Display.Color.ValueToColor(color);
-    this.scene.tweens.addCounter({
+    this.colorTween = this.scene.tweens.addCounter({
       from: 0,
       to: 100,
       duration: durationMs,
@@ -90,7 +101,7 @@ export class Hourglass {
   // Obrót o 180°. Po obrocie pełny dół staje się pełną górą – startuje nowy poziom.
   flip(durationMs = 900) {
     return new Promise((resolve) => {
-      this.scene.tweens.add({
+      this.flipTween = this.scene.tweens.add({
         targets: this.root,
         rotation: Math.PI,
         duration: durationMs,

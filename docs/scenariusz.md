@@ -61,13 +61,9 @@ Między kwestiami zawsze mija co najmniej 4 s. Zwykłe trafienie nie ma żadnej 
 | `zacheta_1` | „Łap bańkę rączką!” | 3 bańki z rzędu wyleciały nietrafione |
 | `zacheta_2` | „Spróbuj jeszcze raz!” | jw. |
 | `zacheta_3` | „Dasz radę!” | jw. |
+| `ostatnia_banka` | „Ojej! Wielka bańka!” | wlatuje ostatnia bańka |
 
 Przy trafieniach wysoko/nisko gra od czasu do czasu zamiast słów puszcza `smiech` albo `juhu`.
-
-### Propozycja do decyzji
-| Plik | Tekst | Kiedy |
-|---|---|---|
-| `ostatnia_banka` | „Ojej! Wielka bańka!” | wlatuje ostatnia bańka. Pomaga dziecku zauważyć, że to coś wyjątkowego. Brief tego nie przewidywał, więc decyzja należy do Ciebie. |
 
 ---
 
@@ -79,7 +75,7 @@ Przy trafieniach wysoko/nisko gra od czasu do czasu zamiast słów puszcza `smie
 | `ziewanie` | ziewnięcie | pożegnanie, przed `pozegnanie_2` | 2–3 s |
 | `chrapanie` | spokojny wdech i wydech z cichym chrapnięciem | ekran końcowy, w pętli, kilka razy, potem cisza | 3–4 s (jeden oddech) |
 
-**Razem: 33 nagrania głosu** (34 z propozycją `ostatnia_banka`).
+**Razem: 34 nagrania głosu.**
 
 ---
 

@@ -1,7 +1,7 @@
 // Postać – gospodarz sesji. Ta klasa zna tylko "części" postaci (ciało, oczy,
 // buzia, ręce), więc wygląd można podmienić w rigs.js, nie ruszając animacji.
 // Metody zwracają Promise, więc przebieg sesji można pisać po kolei:
-//   await postac.talk(2000); await postac.wave();
+//   await postac.talkUntil(glos); await postac.wave();
 
 import { createBubble, popEffect } from '../art/bubbles.js';
 
@@ -54,49 +54,97 @@ export class Character {
     });
   }
 
+  // Natychmiastowy powrót do stanu wyjściowego (skoki debug między etapami).
+  reset(x, y) {
+    this.scene.tweens.killTweensOf(this.root);
+    this.scene.tweens.killTweensOf(this.rig.armRight);
+    this.demoBubble?.destroy();
+    this.demoBubble = null;
+    this.wake();
+    this.root.setPosition(x, y).setRotation(0);
+    this.rig.armRight.rotation = this.rig.armAngles.rest;
+  }
+
   // Wejście / wyjście z ekranu: przesunięcie do punktu x.
   moveTo(x, durationMs = 1500) {
     return this.tween({ targets: this.root, x, duration: durationMs, ease: 'Sine.easeInOut' });
   }
 
-  // Mówienie: buzia "kłapie" przez podany czas (później: przez długość nagrania).
-  async talk(durationMs) {
+  // Mówienie: buzia "kłapie", dopóki trwa kwestia (promise z AudioSystem.playVoice).
+  async talkUntil(promise) {
     const { mouthIdle, mouthOpen } = this.rig;
     mouthIdle.setVisible(false);
     mouthOpen.setVisible(true);
     const chatter = this.scene.tweens.add({
       targets: mouthOpen, scaleY: { from: 0.3, to: 1 }, duration: 130, yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
     });
-    await this.wait(durationMs);
-    chatter.remove();
-    mouthOpen.setVisible(false).setScale(1);
-    mouthIdle.setVisible(true);
+    try {
+      await promise;
+    } finally {
+      chatter.remove();
+      mouthOpen.setVisible(false).setScale(1);
+      mouthIdle.setVisible(true);
+    }
+  }
+
+  talk(durationMs) {
+    return this.talkUntil(this.wait(durationMs));
+  }
+
+  // Ziewanie: oczy zamknięte, buzia powoli szeroko otwarta.
+  async yawnUntil(promise) {
+    const { mouthIdle, mouthOpen } = this.rig;
+    this.setEyes(false);
+    mouthIdle.setVisible(false);
+    mouthOpen.setVisible(true).setScale(1.1, 0.2);
+    const open = this.scene.tweens.add({ targets: mouthOpen, scaleY: 1.5, duration: 600, ease: 'Sine.easeOut' });
+    try {
+      await promise;
+    } finally {
+      open.remove();
+      mouthOpen.setVisible(false).setScale(1);
+      mouthIdle.setVisible(true);
+      if (!this.sleeping) this.setEyes(true);
+    }
+  }
+
+  // Ręka w górę (wskazuje klepsydrę) i z powrotem.
+  raiseArm() {
+    return this.tween({ targets: this.rig.armRight, rotation: this.rig.armAngles.raised, duration: 300, ease: 'Sine.easeOut' });
+  }
+
+  lowerArm() {
+    return this.tween({ targets: this.rig.armRight, rotation: this.rig.armAngles.rest, duration: 380, ease: 'Sine.easeInOut' });
   }
 
   async wave(times = 3) {
     const arm = this.rig.armRight;
-    const { rest, raised } = this.rig.armAngles;
-    await this.tween({ targets: arm, rotation: raised, duration: 320, ease: 'Sine.easeOut' });
+    const { raised } = this.rig.armAngles;
+    await this.raiseArm();
     await this.tween({ targets: arm, rotation: raised + 0.5, duration: 240, yoyo: true, repeat: times - 1, ease: 'Sine.easeInOut' });
-    await this.tween({ targets: arm, rotation: rest, duration: 380, ease: 'Sine.easeInOut' });
+    await this.lowerArm();
   }
 
   // Pokaz ruchu: obok ręki pojawia się bańka, postać sięga i ją przebija.
-  async demoPop(radius, color) {
+  async demoPop(radius, color, onPop) {
     const { rig, root, scene } = this;
     const arm = rig.armRight;
     const angle = rig.armAngles.raised;
     const reach = rig.armLength + radius * 0.9;
     const bubble = createBubble(scene, root.x + arm.x + Math.cos(angle) * reach, root.y + arm.y + Math.sin(angle) * reach, radius, color);
+    this.demoBubble = bubble;
     this.layer?.add(bubble);
     bubble.setScale(0);
     await this.tween({ targets: bubble, scale: 1, duration: 450, ease: 'Back.easeOut' });
     await this.wait(600);
     await this.tween({ targets: arm, rotation: angle, duration: 280, ease: 'Sine.easeOut' });
+    if (this.demoBubble !== bubble) return; // przerwane (skok debug)
     popEffect(scene, bubble.x, bubble.y, radius, color, this.layer);
+    onPop?.();
     bubble.destroy();
+    this.demoBubble = null;
     await this.wait(350);
-    await this.tween({ targets: arm, rotation: rig.armAngles.rest, duration: 400, ease: 'Sine.easeInOut' });
+    await this.lowerArm();
   }
 
   // Radosny podskok (np. "juhu").

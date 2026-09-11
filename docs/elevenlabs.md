@@ -1,7 +1,7 @@
 # Kluska w ElevenLabs – instrukcja krok po kroku
 
 W ElevenLabs zrobisz dwie rzeczy:
-1. **Głos Kluski:** 33 nagrania (34, jeśli dodasz `ostatnia_banka`) → folder `audio/glos/`.
+1. **Głos Kluski:** 34 nagrania → folder `audio/glos/`.
 2. **Muzykę w tle:** 1 plik → folder `audio/gra/muzyka.mp3`.
 
 Pozostałe dźwięki gry pochodzą z freesound.org, patrz [dzwieki.md](dzwieki.md).
@@ -99,10 +99,6 @@ Kolumna „Tekst do wklejenia” zawiera dokładnie to, co wklejasz do ElevenLab
 | `zacheta_1` | `[encouragingly] Łap bańkę rączką!` |
 | `zacheta_2` | `[gently] Spróbuj jeszcze raz!` |
 | `zacheta_3` | `[warmly] Dasz radę!` |
-
-Opcjonalnie (jeśli zdecydujesz się na tę kwestię):
-| Plik | Tekst do wklejenia |
-|---|---|
 | `ostatnia_banka` | `[amazed] Ojej! Wielka bańka!` |
 
 ### Dźwięki bez słów (tym samym głosem)
@@ -136,8 +132,10 @@ Gdzie: **Sound Effects**. Czas ustaw ręcznie, a „Prompt influence” wysoko.
 4. Nie musisz robić wszystkiego naraz. Brakujące pliki gra zastąpi tymczasowymi dźwiękami.
 5. Daj mi znać, gdy pliki będą na miejscu. Sprawdzę, czy niczego nie brakuje, i wyślę je do prywatnego repozytorium.
 
-Lista kontrolna (33 pliki):
-`powitanie, pokaz, teraz_ty, czekanie_1, czekanie_2, pochwala_start, teraz_banki, wroce, docenienie_1–4, zapowiedz_srednia, zapowiedz_trudna, pozegnanie_1–4, wysoko_1–3, nisko_1–3, zacheta_1–3, smiech_1–2, juhu_1–2, ziewanie, chrapanie` (+ opcjonalnie `ostatnia_banka`).
+Lista kontrolna (34 pliki):
+`powitanie, pokaz, teraz_ty, czekanie_1, czekanie_2, pochwala_start, teraz_banki, wroce, docenienie_1–4, zapowiedz_srednia, zapowiedz_trudna, pozegnanie_1–4, wysoko_1–3, nisko_1–3, zacheta_1–3, ostatnia_banka, smiech_1–2, juhu_1–2, ziewanie, chrapanie`.
+
+Podpowiedź: gdy gra jest włączona, w trybie debug (klawisz D) widać, ile plików dźwiękowych wczytała.
 
 ---
 

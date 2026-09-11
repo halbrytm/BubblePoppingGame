@@ -40,6 +40,7 @@ export function analyzeBody(landmarks, config) {
     : dist(landmarks[LM.L_SHOULDER], landmarks[LM.R_SHOULDER]) * 1.2;
 
   const headY = visible(LM.NOSE) ? landmarks[LM.NOSE].y : shoulderMid.y - torso * 0.5;
+  const hipY = hipMid ? hipMid.y : shoulderMid.y + torso;
 
   // Progi liczone względem ciała dziecka, a nie ekranu.
   const highY = headY - config.reach.highMargin * torso;
@@ -57,5 +58,5 @@ export function analyzeBody(landmarks, config) {
     palms.push({ side, x, y, zone });
   }
 
-  return { landmarks, center: shoulderMid, headY, torso, highY, lowY, palms };
+  return { landmarks, center: shoulderMid, headY, hipY, torso, highY, lowY, palms };
 }

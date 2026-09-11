@@ -1,22 +1,31 @@
-// Start gry: włącza kamerę i tracking, potem uruchamia Phaser.
+// Start gry: włącza kamerę, tracking i dźwięk, potem uruchamia Phaser.
+// Parametry adresu (do testów): ?etap=poziom-3 – start od razu od etapu,
+// ?debug=1 – tryb debug od początku, ?zrzut=1 – zegar dla Chrome bez okna,
+// ?kamera=0 – bez kamery i trackingu (sama gra, do zrzutów ekranu).
 
 import { CONFIG } from './config.js';
 import { startCamera } from './camera.js';
 import { PoseTracker } from './tracking/poseTracker.js';
-import { TrackingScene } from './scenes/TrackingScene.js';
+import { AudioSystem } from './audio/AudioSystem.js';
+import { GameScene } from './scenes/GameScene.js';
 
 const loader = document.getElementById('loader');
 const errorBox = document.getElementById('error');
+const params = new URLSearchParams(location.search);
 
 async function boot() {
+  const audio = new AudioSystem(); // pliki dźwiękowe wczytują się w tle
   const tracker = new PoseTracker(CONFIG.tracking);
+  const withCamera = params.get('kamera') !== '0';
   // Kamera i model trackingu ładują się równolegle – szybszy start.
   const [camera] = await Promise.all([
-    startCamera(document.getElementById('camera'), CONFIG.camera),
+    withCamera ? startCamera(document.getElementById('camera'), CONFIG.camera) : null,
     tracker.init(),
   ]);
+  if (!camera) document.getElementById('stage').style.background = '#a8a29a';
 
-  const { videoWidth, videoHeight } = camera.video;
+  const videoWidth = camera ? camera.video.videoWidth : CONFIG.camera.width;
+  const videoHeight = camera ? camera.video.videoHeight : CONFIG.camera.height;
   new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'game',
@@ -26,11 +35,19 @@ async function boot() {
     height: videoHeight,
     transparent: true,
     banner: false,
+    fps: { forceSetTimeOut: params.has('zrzut') },
     scale: {
       mode: Phaser.Scale.FIT,
       autoCenter: Phaser.Scale.CENTER_BOTH,
     },
-    scene: [new TrackingScene({ camera, tracker })],
+    scene: [
+      new GameScene({
+        camera,
+        tracker,
+        audio,
+        options: { startPhase: params.get('etap'), debug: params.has('debug') },
+      }),
+    ],
   });
   loader.hidden = true;
 }

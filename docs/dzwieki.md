@@ -5,7 +5,7 @@ Wszystkie dźwięki mają być łagodne, bez fanfar. Do czasu, aż dostarczysz p
 Formaty: `.mp3`, `.wav`, `.m4a` lub `.flac`. Najlepiej, żeby wszystkie pliki miały podobną głośność.
 
 ## Głos postaci i muzyka – ElevenLabs
-- 33 nagrania głosu Kluski opisane w [scenariusz.md](scenariusz.md), trafiają do `audio/glos/`.
+- 34 nagrania głosu Kluski opisane w [scenariusz.md](scenariusz.md), trafiają do `audio/glos/`.
 - Muzyka w tle, `audio/gra/muzyka.mp3`.
 - Dokładne prompty i instrukcja: [elevenlabs.md](elevenlabs.md).
 
@@ -28,5 +28,5 @@ Folder: `audio/gra/`.
 
 Plan B: każdy z tych dźwięków można też wygenerować w ElevenLabs (**Sound Effects**), np. `soft cute bubble pop, very short, no reverb`.
 
-## Do decyzji
-- **Muzyka na końcu:** gra do samego pożegnania bez zmian tempa i głośności. Wycisza się łagodnie (ok. 3 s) dopiero wtedy, gdy postać zasypia, i na ekranie końcowym słychać tylko chrapanie.
+## Ustalenia
+- **Muzyka na końcu:** gra do samego pożegnania bez zmian tempa i głośności. Wycisza się łagodnie (ok. 3 s) dopiero wtedy, gdy Kluska zasypia, i na ekranie końcowym słychać tylko chrapanie.

@@ -1,8 +1,9 @@
 // Wszystkie parametry gry w jednym miejscu.
 // Po zmianie zapisz plik i odśwież stronę w przeglądarce (Cmd+R).
 //
-// Rozmiary podajemy jako ułamek WYSOKOŚCI ekranu gry (0.1 = 10% wysokości),
-// dzięki czemu nie zależą od rozdzielczości kamery.
+// Rozmiary i prędkości podajemy względem WYSOKOŚCI ekranu gry
+// (0.1 = 10% wysokości), dzięki czemu nie zależą od rozdzielczości kamery.
+// Czasy są w milisekundach (1000 ms = 1 s).
 
 export const CONFIG = {
   camera: {
@@ -59,14 +60,44 @@ export const CONFIG = {
     // Kolory losowane dla każdej bańki. Bez żółci i pomarańczy (na naszym tle ich nie widać):
     // niebieskie, fiolety, czerwienie, raczej ciemniejsze.
     colors: [0x3b82f6, 0x6d5bd0, 0x9b4dca, 0xd6336c, 0xe5484d, 0x1c9aa8],
-    // Ostatnia bańka: wypełnienie, obwódka i kolory tęczowego pierścienia.
+    // Ostatnia bańka: kolory, prędkość i czas, po którym odlatuje nieprzebita.
     finalBubble: {
       fill: 0xa99bff,
       rim: 0x6d5bd0,
       ring: [0x3b82f6, 0x6d5bd0, 0x9b4dca, 0xc2418f, 0xd6336c, 0x1c9aa8],
+      speed: 0.07,
+      timeoutMs: 30000,
     },
     // Falowanie toru lotu: wychylenie (ułamek wysokości ekranu) i czas jednej fali.
     pathWave: { amplitude: 0.035, periodMs: 2400 },
+  },
+
+  // Poziomy – każda sesja przechodzi przez wszystkie po kolei.
+  // speed: wysokości ekranu na sekundę; concurrent: [min, max] baniek naraz.
+  levels: [
+    { name: 'prosty', durationMs: 90000, speed: 0.12, concurrent: [1, 1] },
+    { name: 'średni', durationMs: 90000, speed: 0.2, concurrent: [1, 1] },
+    { name: 'trudny', durationMs: 90000, speed: 0.16, concurrent: [2, 3] },
+  ],
+
+  field: {
+    // Odstęp między znikającą a nową bańką.
+    spawnGapMs: 900,
+    // Po upływie czasu poziomu bańki na ekranie odlatują tyle razy szybciej.
+    flyAwaySpeedFactor: 2.5,
+    // Jak często bańka leci przez strefę: nad głową / na wysokości tułowia / nisko.
+    bandWeights: { high: 0.3, mid: 0.4, low: 0.3 },
+    // Strefa zasięgu rąk, liczona od ciała dziecka (× długość tułowia).
+    reach: {
+      side: 1.3, // w bok od środka ciała
+      highTop: 0.7, // najwyżej: tyle nad nosem
+      highBottom: 0.25,
+      lowTop: 0.55, // nisko: tyle pod biodrami
+      lowBottom: 0.95,
+      smoothing: 0.05, // jak szybko strefa podąża za dzieckiem (0–1)
+    },
+    // Strefa, gdy gra nie widzi dziecka (ułamki szerokości / wysokości ekranu).
+    fallbackZone: { left: 0.3, right: 0.7, high: [0.15, 0.25], mid: [0.35, 0.55], low: [0.7, 0.85] },
   },
 
   hourglass: {
@@ -81,8 +112,49 @@ export const CONFIG = {
   },
 
   character: {
-    // Wysokość postaci (ułamek wysokości ekranu).
-    size: 0.45,
+    size: 0.45, // wysokość postaci (ułamek wysokości ekranu)
+    standX: 0.8, // gdzie stoi na ekranie (ułamek szerokości)
+    groundY: 0.97, // linia podłogi pod postacią (ułamek wysokości)
+    walkMs: 1400, // czas wejścia / wyjścia
+  },
+
+  welcome: {
+    // Co ile Kluska zachęca, jeśli bańka powitalna wciąż czeka.
+    promptEveryMs: 8000,
+  },
+
+  farewell: {
+    // Jeśli machania dziecka nie widać, gra kończy się i tak po tym czasie.
+    waveTimeoutMs: 5000,
+    // Machanie: dłoń nad barkami zmienia kierunek minSwings razy w oknie windowMs,
+    // za każdym razem przesuwając się o amplitude × długość tułowia.
+    wave: { windowMs: 1500, amplitude: 0.25, minSwings: 2 },
+    // Chrapanie na ekranie końcowym: ile razy i z jaką przerwą, potem cisza.
+    snoreRepeats: 4,
+    snoreGapMs: 1200,
+  },
+
+  voice: {
+    // Wysokość nagrań głosu (1.0 = bez zmian). Przyspiesza też nagranie; do ok. 1.2 brzmi naturalnie.
+    pitch: 1.0,
+    onScreenVolume: 1.0,
+    offScreenVolume: 0.55, // zza kadru ciszej
+    minGapMs: 4000, // minimalny odstęp między kwestiami zza kadru
+    missesBeforeEncouragement: 3,
+    nonVerbalChance: 0.3, // szansa na śmiech / "juhu" zamiast słów przy trafieniu wysoko / nisko
+    // Tymczasowy głos (syntezator macOS), dopóki nie ma nagrań.
+    ttsPitch: 1.5,
+    ttsRate: 0.95,
+  },
+
+  audio: {
+    musicVolume: 0.3,
+    sfxVolume: 0.8,
+    musicCrossfadeMs: 2000, // sklejanie końca muzyki z początkiem
+    musicFadeOutMs: 3000, // wyciszenie, gdy Kluska zasypia
+    // Wysokość "pyk" zależnie od wielkości bańki, z lekką losową różnicą.
+    popPitch: { small: 1.25, medium: 1.0, large: 0.85, welcome: 0.95 },
+    popPitchJitter: 0.06,
   },
 
   debug: {

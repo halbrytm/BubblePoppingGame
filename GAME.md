@@ -87,7 +87,7 @@ Graczem jest osoba, której **głowa jest najniżej w kadrze**. Kamera laptopa s
 - [ ] Krok 1: kamera + szkielet w trybie debug → test na dziecku, feedback
 - [x] Podłączenie prywatnego repozytorium na GitHubie
 - [ ] Krok 2: 3 propozycje postaci, wygląd baniek i klepsydry, scenariusz kwestii, lista dźwięków → wybór i akceptacja
-- [ ] Krok 3: mechanika baniek, poziomy, pełny przebieg sesji (dźwięki tymczasowe)
+- [x] Krok 3: mechanika baniek, poziomy, pełny przebieg sesji (dźwięki tymczasowe) – do testu z dzieckiem
 - [ ] Krok 4: podmiana dźwięków na dostarczone pliki
 
 ## Pomysły na później (nie budujemy w PoC)
