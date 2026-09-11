@@ -77,7 +77,7 @@ Graczem jest osoba, której **głowa jest najniżej w kadrze**. Kamera laptopa s
 ## Plan pracy
 - [x] GAME.md, CLAUDE.md, repozytorium git
 - [ ] Krok 1: kamera + szkielet w trybie debug → test na dziecku, feedback
-- [ ] Podłączenie prywatnego repozytorium na GitHubie
+- [x] Podłączenie prywatnego repozytorium na GitHubie
 - [ ] Krok 2: 3 propozycje postaci, wygląd baniek i klepsydry, scenariusz kwestii, lista dźwięków → wybór i akceptacja
 - [ ] Krok 3: mechanika baniek, poziomy, pełny przebieg sesji (dźwięki tymczasowe)
 - [ ] Krok 4: podmiana dźwięków na dostarczone pliki

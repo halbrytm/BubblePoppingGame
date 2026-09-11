@@ -7,7 +7,8 @@ Wizja, zasady gry i plan pracy: **GAME.md** (źródło prawdy o tym, jak gra dzi
 - Decyzje o tym, jak gra wygląda i działa dla dziecka, podejmuje użytkownik – pytaj, gdy coś nie wynika z GAME.md.
 - Po każdym kroku: jak uruchomić grę i co dokładnie przetestować.
 - Commit po każdym działającym kroku. Pomysły spoza zakresu PoC zapisuj w GAME.md („Pomysły na później”), nie buduj ich.
-- Repozytorium na GitHubie musi być **prywatne** (będą w nim nagrania głosu).
+- Repozytorium na GitHubie musi być **prywatne** (będą w nim nagrania głosu): `halbrytm/BubblePoppingGame`, remote `origin`, gałąź `main`. Po każdym commicie: `git push`.
+- GitHub CLI nie jest w PATH: `~/.local/bin/gh`. Autor commitów: adres noreply GitHuba (ustawiony w lokalnym configu repo).
 
 ## Stack
 - Przeglądarka (Chrome), czysty JavaScript w modułach ES, **bez procesu budowania** i bez npm.
