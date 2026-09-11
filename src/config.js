@@ -56,8 +56,15 @@ export const CONFIG = {
     finalSize: 0.16,
     // Hitbox większy od obrazu bańki (1.25 = o 25%), żeby wybaczać niedokładność trackingu.
     hitboxScale: 1.25,
-    // Miękkie, pastelowe kolory – losowane dla każdej bańki.
-    colors: [0xffb3c7, 0xa8d4ff, 0xcdb8ff, 0xa8ecd2, 0xffe0a0, 0xffc4a3],
+    // Kolory losowane dla każdej bańki. Bez żółci i pomarańczy (na naszym tle ich nie widać):
+    // niebieskie, fiolety, czerwienie, raczej ciemniejsze.
+    colors: [0x3b82f6, 0x6d5bd0, 0x9b4dca, 0xd6336c, 0xe5484d, 0x1c9aa8],
+    // Ostatnia bańka: wypełnienie, obwódka i kolory tęczowego pierścienia.
+    finalBubble: {
+      fill: 0xa99bff,
+      rim: 0x6d5bd0,
+      ring: [0x3b82f6, 0x6d5bd0, 0x9b4dca, 0xc2418f, 0xd6336c, 0x1c9aa8],
+    },
     // Falowanie toru lotu: wychylenie (ułamek wysokości ekranu) i czas jednej fali.
     pathWave: { amplitude: 0.035, periodMs: 2400 },
   },

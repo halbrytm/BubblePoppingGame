@@ -74,6 +74,14 @@ Poza zakresem PoC: menu dla dziecka, kolejne gry, wybór postaci, ustawienia dla
 ## Kogo śledzi gra, gdy w kadrze jest też rodzic (decyzja z kroku 1)
 Graczem jest osoba, której **głowa jest najniżej w kadrze**. Kamera laptopa stoi mniej więcej na wysokości głowy dziecka, a głowa dorosłego jest wyżej – więc działa to niezależnie od tego, kto stoi bliżej. Żeby gra nie przeskakiwała, gdy rodzic na chwilę kucnie, zmiana gracza następuje dopiero po ok. 1,5 s. Tylko dłonie gracza przebijają bańki. *Do potwierdzenia testem w salonie.*
 
+## Decyzje z kroku 2
+- **Postać: Kluska** – miękki, miętowy stworek z długimi uszkami. Przedstawia się imieniem.
+- **Kolory baniek:** bez żółci i pomarańczy (na naszym tle ich nie widać) – niebieskie, fiolety, czerwienie, raczej ciemniejsze.
+- **Wielkości baniek:** do sprawdzenia na dzieciach (strojenie w `src/config.js`).
+- **Klepsydra:** prawy górny róg, piasek złoty, ostatnia porcja różowa – na razie OK.
+- **Scenariusz:** `docs/scenariusz.md` (zaakceptowany przez rodzica).
+- **Głos i muzyka:** generowane w ElevenLabs (`docs/elevenlabs.md`), pozostałe dźwięki z freesound.org (`docs/dzwieki.md`).
+
 ## Plan pracy
 - [x] GAME.md, CLAUDE.md, repozytorium git
 - [ ] Krok 1: kamera + szkielet w trybie debug → test na dziecku, feedback

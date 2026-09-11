@@ -103,7 +103,7 @@ export class PreviewScene extends Phaser.Scene {
     });
     const finalR = b.finalSize * height;
     x += finalR;
-    layer.add(createFinalBubble(this, x, height * 0.72, finalR));
+    layer.add(createFinalBubble(this, x, height * 0.72, finalR, b.finalBubble));
     layer.add(this.add.text(x, height * 0.94, 'ostatnia', LABEL_STYLE).setOrigin(0.5));
 
     const hg = CONFIG.hourglass;

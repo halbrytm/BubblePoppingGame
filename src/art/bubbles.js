@@ -1,8 +1,6 @@
 // Bańki: wygląd zwykłej i ostatniej bańki oraz efekt pęknięcia.
 // Wszystko rysowane kształtami – bez plików graficznych.
 
-const RAINBOW = [0xffb3c7, 0xffd1a3, 0xfff0a3, 0xb8f0c8, 0xa8d4ff, 0xcdb8ff];
-
 // Zwykła bańka (także powitalna). Zwraca kontener – przesuwaj go jak każdy obiekt.
 export function createBubble(scene, x, y, radius, color) {
   const g = scene.add.graphics();
@@ -14,14 +12,15 @@ export function createBubble(scene, x, y, radius, color) {
   return bubble;
 }
 
-// Ostatnia bańka: największa, perłowa, z powoli obracającą się tęczową obwódką
+// Ostatnia bańka: największa, z powoli obracającym się kolorowym pierścieniem
 // i spokojnie rozświetlającymi się iskierkami (bez migania).
-export function createFinalBubble(scene, x, y, radius) {
+// colors: { fill, rim, ring: [6 kolorów] } – z config.bubbles.finalBubble.
+export function createFinalBubble(scene, x, y, radius, colors) {
   const g = scene.add.graphics();
-  drawBody(g, radius, 0xfff7fb, 0xffffff);
+  drawBody(g, radius, colors.fill, colors.rim);
 
   const rainbow = scene.add.graphics();
-  RAINBOW.forEach((color, i) => {
+  colors.ring.forEach((color, i) => {
     rainbow.lineStyle(radius * 0.075, color, 0.85);
     arc(rainbow, radius * 0.965, i * 60 - 2, i * 60 + 62);
   });
