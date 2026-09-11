@@ -30,7 +30,12 @@ Wizja, zasady gry i plan pracy: **GAME.md** (źródło prawdy o tym, jak gra dzi
 - `src/tracking/body.js` – z 33 punktów: dłonie (średnia nadgarstek/palec wskazujący/mały palec), `headY`, `torso`, progi `highY`/`lowY`, strefa dłoni `high|low|normal`.
 - `src/tracking/players.js` – `PlayerTracker`: dopasowanie osób między klatkami + wybór gracza (najniższa głowa, z opóźnieniem zmiany). `players.count` gotowe na 2 graczy.
 - `src/debug/debugOverlay.js` – tryb debug.
-- `src/scenes/` – sceny Phasera.
+- `src/scenes/` – sceny Phasera. `PreviewScene` = podgląd wyglądu (`preview.html`, klawisze 1/2/K/F, parametry `?kamera=0&strona=2`).
+- `src/characters/rigs.js` – wygląd postaci z kształtów; każda zwraca te same części (body, eyesOpen/Closed, mouthIdle/Open, armLeft/Right + armLength, armAngles, bob, sleepFrom). `Character.js` – animacje (talk, wave, demoPop, celebrate, sleep/wake, moveTo) jako Promise. Podmiana postaci = nowa funkcja w rigs.js.
+- `src/art/bubbles.js` (bańka, ostatnia bańka, efekt pęknięcia), `src/art/hourglass.js` (klepsydra: setProgress, fadeTopColor, flip).
+- `style.css` – wspólne style `index.html` i `preview.html`.
+- `docs/scenariusz.md` (kwestie postaci, nazwy plików głosu), `docs/dzwieki.md` (dźwięki gry). Audio: `audio/glos/`, `audio/gra/`.
+- Podgląd bez okna do weryfikacji: headless Chrome z `--screenshot`, zrzuty do `.screens/` (w .gitignore).
 
 ## Zasady kodu
 - Świat gry = wymiary obrazu z kamery; Phaser `Scale.FIT` + wideo `object-fit: contain` → punkty ciała i tło się pokrywają.

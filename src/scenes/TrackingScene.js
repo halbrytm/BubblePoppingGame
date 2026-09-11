@@ -5,6 +5,7 @@ import { CONFIG } from '../config.js';
 import { analyzeBody } from '../tracking/body.js';
 import { PlayerTracker } from '../tracking/players.js';
 import { DebugOverlay } from '../debug/debugOverlay.js';
+import { toggleFullscreen } from '../fullscreen.js';
 
 export class TrackingScene extends Phaser.Scene {
   constructor({ camera, tracker }) {
@@ -38,9 +39,4 @@ export class TrackingScene extends Phaser.Scene {
       screenHeight: height,
     });
   }
-}
-
-function toggleFullscreen() {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else document.documentElement.requestFullscreen();
 }

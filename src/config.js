@@ -49,6 +49,35 @@ export const CONFIG = {
     lowMargin: 0.6,
   },
 
+  bubbles: {
+    // Promień bańki (ułamek wysokości ekranu). Najmniejsza musi być łatwa dla 3-latka.
+    sizes: { small: 0.07, medium: 0.095, large: 0.12 },
+    welcomeSize: 0.11,
+    finalSize: 0.16,
+    // Hitbox większy od obrazu bańki (1.25 = o 25%), żeby wybaczać niedokładność trackingu.
+    hitboxScale: 1.25,
+    // Miękkie, pastelowe kolory – losowane dla każdej bańki.
+    colors: [0xffb3c7, 0xa8d4ff, 0xcdb8ff, 0xa8ecd2, 0xffe0a0, 0xffc4a3],
+    // Falowanie toru lotu: wychylenie (ułamek wysokości ekranu) i czas jednej fali.
+    pathWave: { amplitude: 0.035, periodMs: 2400 },
+  },
+
+  hourglass: {
+    // Położenie środka (ułamek szerokości / wysokości ekranu) i wysokość klepsydry.
+    x: 0.93,
+    y: 0.18,
+    height: 0.26,
+    sandColor: 0xf1c27d,
+    // Na poziomie trudnym ostatnia porcja piasku zmienia kolor.
+    finalColor: 0xf4a3c0,
+    finalPortion: 0.25, // jaka część czasu to "ostatnia porcja"
+  },
+
+  character: {
+    // Wysokość postaci (ułamek wysokości ekranu).
+    size: 0.45,
+  },
+
   debug: {
     // Czy tryb debug (klawisz D) jest włączony od razu po starcie.
     visibleOnStart: false,

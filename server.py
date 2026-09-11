@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Lokalny serwer gry. Uruchom: python3 server.py (albo dwuklik na start.command).
+Opcjonalnie strona do otwarcia: python3 server.py preview.html (podglad.command).
 
 Serwer działa tylko na tym komputerze (adres 127.0.0.1) – nikt inny w sieci
 nie ma do niego dostępu. Obraz z kamery i tak nigdy nie trafia do serwera:
@@ -41,10 +42,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 def open_browser():
+    url = URL + (sys.argv[1] if len(sys.argv) > 1 else "")
     if os.path.exists(CHROME):
-        subprocess.run(["open", "-a", "Google Chrome", URL])
+        subprocess.run(["open", "-a", "Google Chrome", url])
     else:
-        webbrowser.open(URL)
+        webbrowser.open(url)
 
 
 def main():
