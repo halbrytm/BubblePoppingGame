@@ -139,15 +139,18 @@ export class BubbleField {
   }
 
   // Tor: z losowej krawędzi na przeciwną, przez losowy punkt w strefie zasięgu dziecka.
+  // Bańka na wysokości tułowia leci pionowo i z boku – inaczej wpadałaby prosto
+  // w ręce dziecka stojącego nieruchomo. Wysoko i nisko lecą też w poprzek ekranu,
+  // bo tam i tak trzeba sięgnąć w górę albo kucnąć.
   assignPath(b, band) {
     const { W, H } = this;
     const r = b.r;
     const p = this.zone.pickPoint(band);
-    const edge = Phaser.Math.Between(0, 3);
+    const vertical = p.band === 'mid' || Math.random() < CONFIG.field.verticalChance;
     let start;
     let end;
-    if (edge < 2) {
-      const fromLeft = edge === 0;
+    if (!vertical) {
+      const fromLeft = Math.random() < 0.5;
       const xs = fromLeft ? -r : W + r;
       const xe = fromLeft ? W + r : -r;
       const ys = Phaser.Math.Clamp(p.y + rand(-0.15, 0.15) * H, r, H - r);
@@ -155,10 +158,12 @@ export class BubbleField {
       start = { x: xs, y: ys };
       end = { x: xe, y: ye };
     } else {
-      const fromTop = edge === 2;
+      const fromTop = Math.random() < 0.5;
       const ys = fromTop ? -r : H + r;
       const ye = fromTop ? H + r : -r;
-      const xs = Phaser.Math.Clamp(p.x + rand(-0.2, 0.2) * W, r, W - r);
+      // Na wysokości tułowia bez skosu – tor cały czas trzyma się z dala od dziecka.
+      const drift = p.band === 'mid' ? 0 : rand(-0.2, 0.2) * W;
+      const xs = Phaser.Math.Clamp(p.x + drift, r, W - r);
       const xe = Phaser.Math.Clamp(xs + ((p.x - xs) * (ye - ys)) / (p.y - ys), r, W - r);
       start = { x: xs, y: ys };
       end = { x: xe, y: ye };

@@ -17,8 +17,7 @@ export class Session {
     this.W = scene.scale.width;
     this.H = scene.scale.height;
     const ch = CONFIG.character;
-    this.standX = ch.standX * this.W;
-    this.offX = this.W + ch.size * this.H * 0.6;
+    this.offX = this.W + ch.size * this.H * 0.6; // punkt poza ekranem
     this.groundY = ch.groundY * this.H;
 
     this.token = 0;
@@ -89,11 +88,12 @@ export class Session {
   async greeting(g) {
     const c = this.character;
     await g(this.wait(600));
-    await g(c.moveTo(this.standX, CONFIG.character.walkMs));
+    await g(c.moveTo(this.standPosition(), CONFIG.character.walkMs));
     await g(this.say('powitanie'));
     await g(this.say('pokaz'));
-    const small = CONFIG.bubbles.sizes.small * this.H;
-    await g(c.demoPop(small, Phaser.Utils.Array.GetRandom(CONFIG.bubbles.colors), () => this.audio.pop('small')));
+    // Bańka pokazowa jest duża – tak samo jak ta, którą dziecko zaraz przebije.
+    const demoSize = CONFIG.bubbles.welcomeSize * this.H;
+    await g(c.demoPop(demoSize, Phaser.Utils.Array.GetRandom(CONFIG.bubbles.colors), () => this.audio.pop('welcome')));
     await g(this.say('teraz_ty'));
 
     // Bańka powitalna czeka; co jakiś czas Kluska zachęca.
@@ -129,7 +129,7 @@ export class Session {
 
   async pause(g, number) {
     const c = this.character;
-    await g(Promise.all([c.moveTo(this.standX, CONFIG.character.walkMs), this.say(this.voices.pick('juhu'))]));
+    await g(Promise.all([c.moveTo(this.standPosition(), CONFIG.character.walkMs), this.say(this.voices.pick('juhu'))]));
     await g(this.say(this.voices.pickFresh('docenienie')));
     await g(this.say(number === 1 ? 'zapowiedz_srednia' : 'zapowiedz_trudna'));
     await g(this.sayPointing('wroce'));
@@ -153,7 +153,7 @@ export class Session {
 
   async farewell(g) {
     const c = this.character;
-    await g(c.moveTo(this.standX, CONFIG.character.walkMs));
+    await g(c.moveTo(this.standPosition(), CONFIG.character.walkMs));
     await g(this.say('pozegnanie_1'));
     await g(c.yawnUntil(this.audio.playVoice('ziewanie')));
     await g(this.say('pozegnanie_2'));
@@ -255,12 +255,24 @@ export class Session {
     });
   }
 
-  // Bańka powitalna: obok dziecka, na wysokości barków. Bez dziecka w kadrze – na środku.
+  // Bańka powitalna: obok dziecka, na wysokości barków, po drugiej stronie niż Kluska.
   welcomePosition() {
     const body = this.getPlayerBody();
     if (!body) return [this.W * 0.4, this.H * 0.45];
-    const x = Phaser.Math.Clamp(body.center.x - 1.1 * body.torso, this.W * 0.12, this.W * 0.65);
+    const x = Phaser.Math.Clamp(body.center.x - this.standSide(body) * 1.1 * body.torso, this.W * 0.1, this.W * 0.9);
     const y = Phaser.Math.Clamp(body.center.y - 0.1 * body.torso, this.H * 0.15, this.H * 0.75);
     return [x, y];
+  }
+
+  // Kluska staje obok dziecka, po tej stronie, gdzie jest więcej miejsca.
+  standSide(body) {
+    return body.center.x <= this.W / 2 ? 1 : -1;
+  }
+
+  standPosition() {
+    const body = this.getPlayerBody();
+    if (!body) return CONFIG.character.standX * this.W;
+    const x = body.center.x + this.standSide(body) * CONFIG.character.standGapTorso * body.torso;
+    return Phaser.Math.Clamp(x, this.W * 0.12, this.W * 0.88);
   }
 }

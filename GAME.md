@@ -82,6 +82,11 @@ Graczem jest osoba, której **głowa jest najniżej w kadrze**. Kamera laptopa s
 - **Scenariusz:** `docs/scenariusz.md` (zaakceptowany przez rodzica).
 - **Głos i muzyka:** generowane w ElevenLabs (`docs/elevenlabs.md`), pozostałe dźwięki z freesound.org (`docs/dzwieki.md`).
 
+## Decyzje po teście na dorosłym (12.09.2026)
+- **Bańki mają aktywizować do ruchu:** tor omija środek ciała dziecka o co najmniej ok. jedną długość tułowia, częściej w stronę, gdzie jest więcej miejsca. Na wysokości tułowia bańki lecą pionowo (obok dziecka), bo poziome wpadały prosto w ręce stojącego nieruchomo gracza. Wysoko i nisko mogą lecieć w poprzek ekranu – tam i tak trzeba sięgnąć albo kucnąć.
+- **Kluska przy powitaniu:** większa, staje obok dziecka (po stronie, gdzie jest więcej miejsca), ma duże rączki, a bańka pokazowa jest tak duża jak powitalna.
+- **Klepsydra:** 1,5 razy większa.
+
 ## Plan pracy
 - [x] GAME.md, CLAUDE.md, repozytorium git
 - [ ] Krok 1: kamera + szkielet w trybie debug → test na dziecku, feedback

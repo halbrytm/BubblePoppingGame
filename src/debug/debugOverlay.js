@@ -70,14 +70,20 @@ export class DebugOverlay {
 
   drawZone(g, z) {
     const w = z.right - z.left;
+    const top = z.high[0];
+    const height = z.low[1] - z.high[0];
     g.fillStyle(COLORS.palm.high, 0.1);
     g.fillRect(z.left, z.high[0], w, z.high[1] - z.high[0]);
     g.fillStyle(0xffffff, 0.06);
     g.fillRect(z.left, z.mid[0], w, z.mid[1] - z.mid[0]);
     g.fillStyle(COLORS.palm.low, 0.1);
     g.fillRect(z.left, z.low[0], w, z.low[1] - z.low[0]);
+    // Ciemny pas na środku: tędy bańki nie lecą, żeby dziecko musiało się ruszyć.
+    const dead = this.config.field.reach.minOffset * z.torso;
+    g.fillStyle(0x000000, 0.18);
+    g.fillRect(z.cx - dead, top, dead * 2, height);
     g.lineStyle(2, COLORS.zone, 0.6);
-    g.strokeRect(z.left, z.high[0], w, z.low[1] - z.high[0]);
+    g.strokeRect(z.left, top, w, height);
   }
 
   drawSkeleton(g, body, color, alpha) {

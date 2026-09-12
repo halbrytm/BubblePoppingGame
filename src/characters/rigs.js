@@ -189,8 +189,9 @@ export function buildKluska(scene, s) {
   egg.fillEllipse(0, -0.24 * s, 0.38 * s, 0.34 * s);
 
   const parts = {
-    armLeft: arm(scene, s, 0.29, -0.36, -1, 0.17, 0.1, C.body, C.outline, lw),
-    armRight: arm(scene, s, 0.29, -0.36, 1, 0.17, 0.1, C.body, C.outline, lw),
+    // Duże rączki – lepiej widać, co Kluska pokazuje.
+    armLeft: arm(scene, s, 0.28, -0.36, -1, 0.26, 0.14, C.body, C.outline, lw),
+    armRight: arm(scene, s, 0.28, -0.36, 1, 0.26, 0.14, C.body, C.outline, lw),
     eyesOpen: eyesOpen(scene, s, 0.12, -0.49, 0.045, 0.055, C.eye),
     eyesClosed: eyesClosed(scene, s, 0.12, -0.49, 0.045, C.eye),
     mouthIdle: smile(scene, s, -0.4, 0.045, C.mouth),
@@ -202,7 +203,7 @@ export function buildKluska(scene, s) {
   ]);
   return {
     ...parts, body, size: s,
-    armLength: 0.15 * s,
+    armLength: 0.24 * s,
     armAngles: { rest: 1.05, raised: -0.95 },
     bob: 0.015,
     sleepFrom: { x: 0.24 * s, y: -0.95 * s },

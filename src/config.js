@@ -87,24 +87,32 @@ export const CONFIG = {
     flyAwaySpeedFactor: 2.5,
     // Jak często bańka leci przez strefę: nad głową / na wysokości tułowia / nisko.
     bandWeights: { high: 0.3, mid: 0.4, low: 0.3 },
+    // Jak często bańka leci pionowo (z góry na dół lub z dołu do góry).
+    // Na wysokości tułowia zawsze pionowo, żeby nie wpadała prosto w ręce stojącego dziecka.
+    verticalChance: 0.5,
     // Strefa zasięgu rąk, liczona od ciała dziecka (× długość tułowia).
     reach: {
-      side: 1.3, // w bok od środka ciała
       highTop: 0.7, // najwyżej: tyle nad nosem
       highBottom: 0.25,
       lowTop: 0.55, // nisko: tyle pod biodrami
       lowBottom: 0.95,
       smoothing: 0.05, // jak szybko strefa podąża za dzieckiem (0–1)
+      // Bańki nie lecą prosto na dziecko: tor mija środek ciała o co najmniej
+      // minOffset, a najdalej o stepSide (wtedy trzeba zrobić kilka kroków).
+      minOffset: 0.9,
+      stepSide: 2.2,
+      // Jak często bańka leci w stronę, gdzie dziecko ma więcej miejsca.
+      awaySideChance: 0.75,
     },
     // Strefa, gdy gra nie widzi dziecka (ułamki szerokości / wysokości ekranu).
-    fallbackZone: { left: 0.3, right: 0.7, high: [0.15, 0.25], mid: [0.35, 0.55], low: [0.7, 0.85] },
+    fallbackZone: { centerX: 0.5, torso: 0.16, high: [0.15, 0.25], mid: [0.35, 0.55], low: [0.7, 0.85] },
   },
 
   hourglass: {
     // Położenie środka (ułamek szerokości / wysokości ekranu) i wysokość klepsydry.
-    x: 0.93,
-    y: 0.18,
-    height: 0.26,
+    x: 0.9,
+    y: 0.23,
+    height: 0.39,
     sandColor: 0xf1c27d,
     // Na poziomie trudnym ostatnia porcja piasku zmienia kolor.
     finalColor: 0xf4a3c0,
@@ -112,8 +120,10 @@ export const CONFIG = {
   },
 
   character: {
-    size: 0.45, // wysokość postaci (ułamek wysokości ekranu)
-    standX: 0.8, // gdzie stoi na ekranie (ułamek szerokości)
+    size: 0.58, // wysokość postaci (ułamek wysokości ekranu)
+    // Kluska staje obok dziecka, w odległości tylu długości tułowia od środka jego ciała.
+    standGapTorso: 2.0,
+    standX: 0.8, // gdzie staje, gdy gra nie widzi dziecka (ułamek szerokości)
     groundY: 0.97, // linia podłogi pod postacią (ułamek wysokości)
     walkMs: 1400, // czas wejścia / wyjścia
   },
