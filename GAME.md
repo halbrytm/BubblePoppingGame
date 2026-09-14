@@ -89,11 +89,15 @@ Graczem jest osoba, której **głowa jest najniżej w kadrze**. Kamera laptopa s
 
 ## Plan pracy
 - [x] GAME.md, CLAUDE.md, repozytorium git
-- [ ] Krok 1: kamera + szkielet w trybie debug → test na dziecku, feedback
+- [x] Krok 1: kamera + szkielet w trybie debug
 - [x] Podłączenie prywatnego repozytorium na GitHubie
-- [ ] Krok 2: 3 propozycje postaci, wygląd baniek i klepsydry, scenariusz kwestii, lista dźwięków → wybór i akceptacja
-- [x] Krok 3: mechanika baniek, poziomy, pełny przebieg sesji (dźwięki tymczasowe) – do testu z dzieckiem
-- [ ] Krok 4: podmiana dźwięków na dostarczone pliki
+- [x] Krok 2: 3 propozycje postaci, wygląd baniek i klepsydry, scenariusz kwestii, lista dźwięków → wybór i akceptacja
+- [x] Krok 3: mechanika baniek, poziomy, pełny przebieg sesji (dźwięki tymczasowe)
+- [x] Poprawki po teście na dorosłym (12.09.2026)
+- [x] Test na dziecku – feedback do zapisania w `docs/feedback-testy.md`
+- [ ] Poprawki po teście na dziecku ← **następny krok** (sesja wstrzymana 14.09.2026, patrz `docs/wznowienie.md`)
+- [ ] Krok 4: podmiana dźwięków na dostarczone pliki (ElevenLabs + freesound)
+- [ ] Sprawdzenie kryteriów sukcesu PoC
 
 ## Pomysły na później (nie budujemy w PoC)
 - Menu dla dziecka, kolejne gry.

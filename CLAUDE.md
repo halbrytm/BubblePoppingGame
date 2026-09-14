@@ -1,6 +1,7 @@
 # CLAUDE.md – instrukcje techniczne
 
 Wizja, zasady gry i plan pracy: **GAME.md** (źródło prawdy o tym, jak gra działa dla dziecka).
+Stan prac, następne kroki i jak wznowić: **docs/wznowienie.md**. Feedback rodzica z testów: **docs/feedback-testy.md**.
 
 ## Współpraca
 - Użytkownik nie jest programistą. Mów po polsku, prostym językiem, krok po kroku; wyjaśniaj pojęcia techniczne.
@@ -17,6 +18,7 @@ Wizja, zasady gry i plan pracy: **GAME.md** (źródło prawdy o tym, jak gra dzi
 - Wszystko lokalnie w repo – gra działa bez internetu, obraz z kamery nie opuszcza komputera. Nie dodawaj CDN ani usług sieciowych.
 
 ## Uruchamianie
+
 - `python3 server.py` albo dwuklik na `start.command` → serwer na `http://127.0.0.1:8000/`, otwiera Chrome.
 - `server.py` jest potrzebny (a nie `python3 -m http.server`), bo Python 3.9 z macOS nie zna typu MIME `.mjs`; serwer wyłącza też cache.
 - Kamera wymaga „bezpiecznego kontekstu” – działa na localhost/127.0.0.1, nie z `file://`.
